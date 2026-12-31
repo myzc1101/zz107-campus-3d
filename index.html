@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>郑州市第一〇七高级中学（新校区）· 3D 校园漫游</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap">
+    <canvas id="scene"></canvas>
+    <div id="pins-layer"></div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loader" class="loader">
+    <div class="loader-card">
+      <div class="loader-badge">3D CAMPUS EXPLORER</div>
+      <h1>郑州市第一〇七高级中学</h1>
+      <p class="loader-sub">新校区 · 东升路 39 号 写实三维校园模型</p>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="progress-text" class="progress-text">正在加载校园模型 (0%)...</div>
+    </div>
+  </div>
+
+  <!-- Top Left Title Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="brand-title">郑州市第一〇七高级中学（新校区）</div>
+        <div class="brand-sub">Blender 3D 校园交互漫游 · 东升路 39 号</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Collapsible Panel -->
+  <aside id="panel" class="panel">
+    <div class="panel-header">
+      <span>视角与建筑导览</span>
+      <button id="btn-toggle-panel" class="icon-btn" title="收起/展开面板">✕</button>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">推荐机位</div>
+      <div id="views-list" class="chip-grid"></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">光照氛围</div>
+      <div class="seg-group" id="lighting-group">
+        <button class="seg-btn active" data-light="noon">晴朗正午</button>
+        <button class="seg-btn" data-light="sunset">金色夕阳</button>
+        <button class="seg-btn" data-light="morning">清晨柔光</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">快捷控制</div>
+      <div class="action-row">
+        <button id="btn-pins" class="action-btn active">建筑标注</button>
+        <button id="btn-orbit" class="action-btn">自动环绕</button>
+        <button id="btn-reset" class="action-btn">重置全景</button>
+      </div>
+    </div>
+
+    <div id="info-card" class="info-card">
+      <div class="info-tag" id="info-tag">全景鸟瞰</div>
+      <div class="info-title" id="info-title">西南航拍总览</div>
+      <div class="info-desc" id="info-desc">俯瞰郑州市第一〇七高级中学新校区整体布局：西侧教学与礼堂组团、中轴明德广场、东侧田径场与生活宿舍区。</div>
+    </div>
+  </aside>
+
+  <button id="btn-open-panel" class="fab-open hidden" title="展开导览面板">导览菜单</button>
+
+  <!-- Bottom Controls Hint -->
+  <footer class="hint-bar">
+    <span>左键拖拽：旋转</span>
+    <span>右键拖拽：平移</span>
+    <span>滚轮：缩放</span>
+    <span>WASD：漫游</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
